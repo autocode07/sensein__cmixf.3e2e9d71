@@ -197,7 +197,8 @@ class CMIXFParser(Parser):
 
     @_("REAL")
     def real(self, p):
-        return p.REAL
+        """TODO: Implement this function"""
+        pass
 
     def error(self, t):
         super(CMIXFParser, self).error(t)

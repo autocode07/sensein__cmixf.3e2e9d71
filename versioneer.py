@@ -1842,37 +1842,42 @@ def do_setup():
 def scan_setup_py():
     """Validate the contents of setup.py against Versioneer's expectations."""
     found = set()
-    setters = False
+    setters = set()
     errors = 0
-    with open("setup.py", "r") as f:
-        for line in f.readlines():
-            if "import versioneer" in line:
-                found.add("import")
-            if "versioneer.get_cmdclass()" in line:
-                found.add("cmdclass")
-            if "versioneer.get_version()" in line:
-                found.add("get_version")
-            if "versioneer.VCS" in line:
-                setters = True
-            if "versioneer.versionfile_source" in line:
-                setters = True
-    if len(found) != 3:
-        print("")
-        print("Your setup.py appears to be missing some important items")
-        print("(but I might be wrong). Please make sure it has something")
-        print("roughly like the following:")
-        print("")
-        print(" import versioneer")
-        print(" setup( version=versioneer.get_version(),")
-        print("        cmdclass=versioneer.get_cmdclass(),  ...)")
-        print("")
+    
+    try:
+        with open("setup.py", "r") as f:
+            for line in f:
+                if "import versioneer" in line or "from versioneer" in line:
+                    found.add("import")
+                if "versioneer.get_version" in line:
+                    found.add("get_version")
+                if "versioneer.get_cmdclass" in line:
+                    found.add("get_cmdclass")
+                if "version=" in line or "version =" in line:
+                    setters.add("version=")
+                if "cmdclass=" in line or "cmdclass =" in line:
+                    setters.add("cmdclass=")
+    except EnvironmentError:
+        print("setup.py not found", file=sys.stderr)
+        return 1
+    
+    if "import" not in found:
+        print("Your setup.py does not import versioneer", file=sys.stderr)
         errors += 1
-    if setters:
-        print("You should remove lines like 'versioneer.VCS = ' and")
-        print("'versioneer.versionfile_source = ' . This configuration")
-        print("now lives in setup.cfg, and should be removed from setup.py")
-        print("")
+    if "get_version" not in found:
+        print("Your setup.py does not use versioneer.get_version()", file=sys.stderr)
         errors += 1
+    if "get_cmdclass" not in found:
+        print("Your setup.py does not use versioneer.get_cmdclass()", file=sys.stderr)
+        errors += 1
+    if "version=" not in setters:
+        print("Your setup.py does not set version=", file=sys.stderr)
+        errors += 1
+    if "cmdclass=" not in setters:
+        print("Your setup.py does not set cmdclass=", file=sys.stderr)
+        errors += 1
+    
     return errors
 
 
