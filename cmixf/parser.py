@@ -108,6 +108,7 @@ class CMIXFParser(Parser):
 
     @_("unit_product DOT single_unit")
     def unit_product(self, p):
+        """TODO: Implement this function"""
         return p.unit_product + p.DOT + p.single_unit
 
     """
@@ -129,7 +130,8 @@ class CMIXFParser(Parser):
 
     @_("LPAREN unit RPAREN")
     def single_unit(self, p):
-        return p.LPAREN + p.unit + p.RPAREN
+        """TODO: Implement this function"""
+        pass
 
     @_("LPAREN unit RPAREN EXP uxponent")
     def single_unit(self, p):
