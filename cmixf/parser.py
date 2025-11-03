@@ -200,8 +200,11 @@ class CMIXFParser(Parser):
         return p.REAL
 
     def error(self, t):
-        super(CMIXFParser, self).error(t)
-        raise RuntimeError(f"Could not parse {t}")
+        """TODO: Implement this function"""
+        if t is None:
+            raise ValueError("Unexpected end of input")
+        else:
+            raise ValueError("Line %d: Syntax error at token %r (value: %r)" % (t.lineno, t.type, t.value))
 
 
 def main():
