@@ -207,12 +207,3 @@ class CMIXFParser(Parser):
 def main():
     lexer = CMIXFLexer()
     parser = CMIXFParser()
-    while True:
-        try:
-            text = input("cmixf > ")
-        except EOFError:
-            break
-        if text:
-            for tok in lexer.tokenize(text):
-                print("type=%r, value=%r" % (tok.type, tok.value))
-            print(parser.parse(lexer.tokenize(text)))
